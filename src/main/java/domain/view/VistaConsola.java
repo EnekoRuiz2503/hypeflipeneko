@@ -82,7 +82,7 @@ public class VistaConsola {
             mostrarMenu();
             opcion = leerEntero("Opcion 1-X , 0 para finalizar:");
             switch (opcion) {
-                case 1 -> listarCategiorias();
+                case 1 -> listarCategorias();
                 case 2 -> registrarArticulo();
                 case 3 -> listarArticulos();
                 case 0 -> System.out.println("Cerrando HypeFlip. Hasta la vista!");
@@ -94,7 +94,7 @@ public class VistaConsola {
 
     }
 
-    private void mostarMenu(){
+    private void mostrarMenu(){
         System.out.println(
             """
              ============== HypeFlip 2.0 ===============
@@ -130,6 +130,43 @@ public class VistaConsola {
             }
         }
         System.out.println();
+    }
+
+
+
+
+    private void registrarArticulo(){
+
+
+
+    }
+
+
+    private void listarArticulos(){
+        List<Articulo> articulos = controlador.listaArticulos();
+
+        if(articulos.isEmpty()){
+            System.out.println(
+                """
+                
+                ---- Listado de Articulos ----
+                %-14s%-30s%-15s%-15s%-10s%-15s%-10s
+
+                """.formatted("SKU", "NOMBRE", "MARCA", "CATEGORIA", "PRECIO", "FECHA", "ESTADO"));
+
+        for(Articulo articulo :articulos){
+
+
+
+            
+        }
+
+
+        }
+
+
+
+
     }
     
 }

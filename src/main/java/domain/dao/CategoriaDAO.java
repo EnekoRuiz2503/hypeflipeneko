@@ -9,7 +9,7 @@ public interface CategoriaDAO {
     
     void añadir(Categoria categoria);
     Categoria buscarPorId(int id);
-    List<Categoria> listarTodos();
+    List<Categoria> listarTodas();
        
     
 }

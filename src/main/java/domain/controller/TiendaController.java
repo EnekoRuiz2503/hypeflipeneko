@@ -31,5 +31,33 @@ public class TiendaController {
 
 
     
+
+    public List<Categoria> listarCategorias(){
+        return categoriaDAO.listarTodas();
+    
+    }
+
+    public boolean registrarArticulo(String sku, String nombre, String marca, double precioAdquisicion, LocalDate fechaAdquisicion,Categoria categoria){// categoria deberia de ser int idCategoria preguntar a Iñigo
+        if(sku==null || sku.isBlank() || nombre == null || nombre.isBlank() || marca == null || marca.isBlank()){
+            return false;
+        }
+
+        
+        if (precioAdquisicion < 0 || fechaAdquisicion == null || fechaAdquisicion.isAfter(LocalDate.now())){
+
+            return false;
+        }
+        if(articuloDAO.buscarPorSku(sku) != null){
+            return false;
+        }
+        Articulo nuevoArticulo = new Articulo(sku, nombre, marca, precioAdquisicion,fechaAdquisicion,EstadoArticulo.STOCK, categoria);
+        articuloDAO.añadir(nuevoArticulo);
+        return true;
+
+    }
+
+    public List<Articulo> listaArticulos(){
+        return articuloDAO.listarTodos();
+    }
     
 }

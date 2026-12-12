@@ -31,7 +31,7 @@ public class CategoriaDAOMemoria implements CategoriaDAO {
     }
 
     @Override
-    public List<Categoria> listarTodos() {
+    public List<Categoria> listarTodas() {
         return new java.util.ArrayList<>(categorias);
     }
 
