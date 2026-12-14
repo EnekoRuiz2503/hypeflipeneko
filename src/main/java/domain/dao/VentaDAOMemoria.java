@@ -7,7 +7,7 @@ import domain.model.Venta;
 
 public class VentaDAOMemoria implements VentaDAO{
 
-    final List<Venta> ventas= new ArrayList<>();
+    private final List<Venta> ventas= new ArrayList<>();
 
   
     @Override 

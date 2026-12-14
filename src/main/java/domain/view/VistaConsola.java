@@ -1,19 +1,13 @@
 package domain.view;
 
 import java.time.LocalDate;
-import java.time.YearMonth;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Scanner;
-
-
-import javax.swing.plaf.synth.SynthStyle;
-
-
 
 import domain.controller.TiendaController;
 import domain.model.Articulo;
 import domain.model.Categoria;
-import domain.model.Venta;
 
 
 
@@ -85,6 +79,7 @@ public class VistaConsola {
                 case 1 -> listarCategorias();
                 case 2 -> registrarArticulo();
                 case 3 -> listarArticulos();
+                case 4 -> venderArticulo();
                 case 0 -> System.out.println("Cerrando HypeFlip. Hasta la vista!");
                 default -> System.out.println("Opción no válida");
 
@@ -102,8 +97,7 @@ public class VistaConsola {
             1. Ver todas las categorias
             2. Registrar Articulo
             3. Ver todos los articulos
-
-
+            4. Vender un Artículo
 
 
             """);
@@ -132,41 +126,72 @@ public class VistaConsola {
         System.out.println();
     }
 
+    
+        private void registrarArticulo(){
+        listarCategorias();
 
+        String sku = leerTexto("SKU:");
+        String nombre = leerTexto("Nombre:");
+        String marca = leerTexto("Marca:");
+        Double precioAdquisicion = leerDecimal("Precio:");
+        LocalDate fechaAquisicion = leerFecha("Fecha:");
+        int categoria = leerEntero("Categoria:");
 
-
-    private void registrarArticulo(){
-
-
+        if(controlador.registrarArticulo(sku, nombre, marca, precioAdquisicion, fechaAquisicion, categoria)){
+            System.out.println("Articulo registrado correctamente");
+        }else{
+            System.out.println("No se pudo registrar el articulo");
+        }
+  
 
     }
 
 
-    private void listarArticulos(){
-        List<Articulo> articulos = controlador.listaArticulos();
 
+    private LocalDate leerFecha(String mensaje) {
+        while (true) {
+            String texto = leerTexto(mensaje);
+            try {
+                LocalDate fecha = LocalDate.parse(texto);
+                if (!fecha.isAfter(LocalDate.now())) {
+                    return fecha;
+                }
+                System.out.println("La fecha no puede ser posterior a hoy.");
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato de fecha no válido. Use AAAA-MM-DD.");
+            }
+        }
+    }
+
+
+    private void listarArticulos() {
+        List<Articulo> articulos = controlador.listarArticulos();
+        mostrarTablaArticulos(articulos);
+    }
+
+    private void mostrarTablaArticulos(List<Articulo> articulos){
         if(articulos.isEmpty()){
-            System.out.println(
-                """
-                
-                ---- Listado de Articulos ----
-                %-14s%-30s%-15s%-15s%-10s%-15s%-10s
+            System.out.println("Todavia no hay ningun artículo registrado\n");
 
-                """.formatted("SKU", "NOMBRE", "MARCA", "CATEGORIA", "PRECIO", "FECHA", "ESTADO"));
+        }else{
+            System.out.println("------ Listado de Artículos -----------");
+            System.out.printf("%-14s%-30s%-15s%-15s%-12s%-15s%-20s%n",
+                "SKU", "NOMBRE", "MARCA", "PRECIO", "FECHA", "ESTADO", "CATEGORIA");
 
-        for(Articulo articulo :articulos){
+            for (Articulo articulo : articulos){
+                System.out.printf("%-14s%-30s%-15s%-15.2f%-12s%-15s%-20s%n",
+                    articulo.getSku(),
+                    articulo.getNombre(),
+                    articulo.getMarca(),
+                    articulo.getPrecioAdquisicion(),
+                    articulo.getFechaAdquisicion(),
+                    articulo.getEstado(),
+                    articulo.getCategoria().getNombre()
+                );
+            }
 
-
-
-            
-        }
-
-
-        }
-
-
-
-
+      }
+      System.out.println();
     }
     
 }

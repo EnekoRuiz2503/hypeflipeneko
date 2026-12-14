@@ -56,8 +56,33 @@ public class TiendaController {
 
     }
 
-    public List<Articulo> listaArticulos(){
+    public List<Articulo> listarArticulos(){
         return articuloDAO.listarTodos();
     }
+
+    public Categoria buscarCategoriaPorId(int id) {
+        return categoriaDAO.buscarPorId(id);
+
+
+    }
+    
+
+
+    public boolean venderArticulo(String sku, double precioVenta, LocalDate fechaVenta){
+        Articulo articulo = articuloDAO.buscarPorSku(sku);
+        if(articulo == null || articulo.getEstado() == EstadoArticulo.SOLD){
+            return false;
+        }
+        if(precioVenta < 0){
+            return false;
+        }
+        if(fechaVenta == null || fechaVenta.isAfter(LocalDate.now()) || fechaVenta.isBefore(articulo.getFechaAdquisicion())){
+            return false;
+        }
+
+
+
+    }
+
     
 }
