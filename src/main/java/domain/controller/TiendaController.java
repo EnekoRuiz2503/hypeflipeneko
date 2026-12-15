@@ -80,8 +80,12 @@ public class TiendaController {
             return false;
         }
 
+        return true;
 
+    }
 
+    public List<Venta> verVentas(){
+        return ventaDAO.listarTodos();
     }
 
     
